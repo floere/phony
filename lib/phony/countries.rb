@@ -1235,7 +1235,7 @@ Phony.define do
             /\A\d{7}\z/ => [2, 3, 2],
             /\A\d+\z/ => [2, 3, 4]
           ) | # freephone
-          one_of(%w[50 52 54 55 56 58]) >> split(3, 4) | # mobile
+          one_of(%w[50 52 53 54 55 56 58]) >> split(3, 4) | # mobile
           one_of(%w[2 3 4 6 7 9]) >> split(3, 4) |
           fixed(1) >> split(3, 4)
 
