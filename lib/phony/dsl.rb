@@ -208,9 +208,9 @@ module Phony
 
     # Which NDCs are explicitly invalid?
     #
-    # @param [Regexp, String] ndc A regexp or a string of invalid NDCs.
+    # @param [Regexp, String] ndc Regexps or strings of invalid NDCs.
     #
-    # @return Validators::NDC An NDC validator
+    # @return [Hash] The options for #country that mark them invalid.
     #
     # @example NANP
     #   country '1',
@@ -218,7 +218,7 @@ module Phony
     #     invalid_ndcs('911') # The regexp /911/ would also work.
     #
     def invalid_ndcs *ndc
-      Validators::NDC.new invalid: ndc
+      { invalid_ndcs: Regexp.union(*ndc) }
     end
   end
 end
