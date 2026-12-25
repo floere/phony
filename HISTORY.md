@@ -1,6 +1,7 @@
 # Version 3.1.0 (unreleased)
 
 * Make the DSL's `invalid_ndcs` return value the options `def country` accepts (#574)
+* Gabon (#577)
 
 # Version 3.0.9
 

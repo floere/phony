@@ -1091,6 +1091,11 @@ describe 'country descriptions' do
     describe 'Gabonese Republic' do
       it_splits '2411834375', %w[241 1 834 375]
       it_splits '24174012345', %w[241 74 01 23 45]
+      it_splits '24106031234', %w[241 06 03 12 34]
+
+      it 'keeps the leading 0 when normalizing' do
+        expect(Phony.normalize('+241 06 03 12 34')).to eq '24106031234'
+      end
     end
 
     describe 'Gambia' do
