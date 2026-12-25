@@ -53,6 +53,17 @@ Handles numbers with an extra 0.
 
     Phony.normalize('+855012239134').assert == "85512239134"
 
+#### Gabon
+
+Keeps the leading 0 of the numbers with 8 digits.
+
+    Phony.normalize('+241 06 03 12 34').assert == '24106031234'
+    Phony.normalize('+241 01 44 12 34').assert == '24101441234'
+
+Leaves old numbers with 7 digits as they are.
+
+    Phony.normalize('+241 1 44 12 34').assert == '2411441234'
+
 #### Germany
 
 Handles a number with extra (0).
