@@ -425,7 +425,7 @@ describe 'plausibility' do
                                              '+234 20 123 456',
                                              '+234 85 123 456',
                                              ['+234 20 123 456', '+234 20 123 4567']]
-      it_is_correct_for 'Niue', samples: '+683  3791'
+      it_is_correct_for 'Niue', samples: ['+683  4002', '+683  888 4012']
       it_is_correct_for 'Oman', samples: ['+968 24 423 123',
                                           '+968 25 423 123']
       it_is_correct_for 'Palau (Republic of)', samples: '+680  483 7871'
@@ -463,7 +463,7 @@ describe 'plausibility' do
                                             '+250 79 1234567',
                                             '+250 25 1234567',
                                             '+250 06 123456']
-      it_is_correct_for 'Saint Helena', samples: '+290  5134'
+      it_is_correct_for 'Saint Helena', samples: ['+290  22 158', '+290  51 234']
       it_is_correct_for 'Saint Pierre and Miquelon (Collectivité territoriale de la République française)',
                         samples: '+508  474 714'
       it_is_correct_for 'Salvador (El)', samples: [
@@ -866,7 +866,10 @@ describe 'plausibility' do
                                                   '+993 131 456 78',
                                                   '+993 1392 4567',
                                                   '+993 6 123 4567']
-      it_is_correct_for 'Tuvalu', samples: '+688  93742'
+      it_is_correct_for 'Tuvalu', samples: ['+688  20123',
+                                            '+688  90 1234',
+                                            '+688  70 12345',
+                                            '+688  71 12345']
       it_is_correct_for 'Uzbekistan (Republic of)', samples: '+998 78 867 4419'
       it_is_correct_for 'Vanuatu (Republic of)', samples: ['+678  7216 123', '+678  26 123']
       it_is_correct_for 'Lybia', samples: ['+218 205 123 45',
@@ -920,6 +923,7 @@ describe 'plausibility' do
 
       it_is_correct_for 'United Kingdom', samples: ['+44 1827 50111'], invalid_samples: ['+44 0000 123456']
 
+      it_is_correct_for 'Wallis and Futuna', samples: ['+681  72 12 34', '+681  82 12 34']
       it_is_correct_for 'Uruguay (Eastern Republic of)', samples: ['+598 800 123 45',
                                                                    '+598 2 012 3456',
                                                                    '+598 21 123 456',
