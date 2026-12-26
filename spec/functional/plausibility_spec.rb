@@ -42,6 +42,7 @@ describe 'plausibility' do
     end
 
     context 'with specific countries' do
+      it_is_correct_for 'Algeria', samples: ['+213 21 63 57 00', '+213 55 123 4567']
       it_is_correct_for 'Austria', samples: ['+43 720 116987', # VoIP
                                              '+43 463 12345'] # Klagenfurt
       it_is_correct_for 'Bosnia and Herzegovina', samples: ['+387 66 666 666',
@@ -340,6 +341,7 @@ describe 'plausibility' do
                                              '+961 90 123 456',
                                              '+961 81 123 456']
       it_is_correct_for 'Lesotho', samples: '+266  7612 6866'
+      it_is_correct_for 'Liechtenstein', samples: ['+423 236 64 88', '+423 660 234 567']
       it 'is correct for Liberia' do
         expect(Phony).to be_plausible('+231 2 123 4567')
         expect(Phony).to be_plausible('+231 4 123 456')

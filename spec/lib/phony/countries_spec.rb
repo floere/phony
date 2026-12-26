@@ -27,6 +27,8 @@ describe 'country descriptions' do
     describe 'Algeria' do
       it_splits '213211231234', %w[213 21 123 1234] # Algiers
       it_splits '213331231234', %w[213 33 123 1234] # Batna
+      it_splits '21321635700', %w[213 21 63 57 00] # Algiers, landline
+      it_splits '213551234567', %w[213 55 123 4567] # Mobile
     end
 
     describe 'Argentina' do
@@ -543,6 +545,11 @@ describe 'country descriptions' do
       it_splits '996521234567', %w[996 52 123 4567]
       it_splits '996581234567', %w[996 58 123 4567]
       it_splits '996800123456', %w[996 800 123 456]
+    end
+
+    describe 'Liechtenstein' do
+      it_splits '4232366488', ['423', false, '236', '64', '88'] # Landline
+      it_splits '423660234567', ['423', false, '660', '234', '567'] # Mobile
     end
 
     describe 'Lithuania' do
