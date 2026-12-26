@@ -1462,6 +1462,7 @@ describe 'country descriptions' do
       it_splits '381601234567890', %w[381 60 123 456 7890]
       it_splits '38170123456', %w[381 70 123 456]
       it_splits '38163123456', %w[381 63 123 456]
+      it_splits '381222101234', %w[381 22 210 123 4]
     end
 
     describe 'Sierra Leone' do
@@ -1635,6 +1636,7 @@ describe 'country descriptions' do
       it_splits  '263147123', %w[263 147 123]
       it_splits  '263270123456', %w[263 270 123 456]
       it_splits  '26327012345', %w[263 270 123 45]
+      it_splits  '263202012345', %w[263 20 201 23 45]
       it_splits  '2638612354567', %w[263 86 1235 4567]
 
       # mobile numbers (see http://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000E90002PDFE.pdf, Table 4, Page 25)

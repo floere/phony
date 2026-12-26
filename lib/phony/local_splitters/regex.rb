@@ -54,13 +54,15 @@ module Phony
 
       private
 
+      # Digits that do not fit into the format end up in one additional group.
+      #
       def split_with(number, format)
         cursor = 0
         format.each_with_object([]) do |size, result|
           result << number.slice(cursor...cursor + size)
           cursor += size
           return result if cursor >= number.size
-        end << number
+        end << number.slice(cursor..)
       end
 
       def plausible_with?(number, format)
