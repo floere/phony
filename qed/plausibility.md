@@ -267,6 +267,7 @@ https://en.wikipedia.org/wiki/Telephone_numbers_in_Bhutan
 
 #### Bulgaria
     plausible? true: '+359 2 492840'
+    plausible? true: '+359 670 12345'
     plausible? true: '+359 87 8357523'
 
 #### Burkina Faso
