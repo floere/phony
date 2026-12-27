@@ -445,7 +445,12 @@ Phony.define do
   country '239', fixed(1) >> split(3, 3) # Sao Tome and Principe, http://www.wtng.info/wtng-239-st.html
 
   country '240', none >> split(3, 3, 3) # Equatorial Guinea
+
+  # Gabonese Republic
+  #
+  # There is no trunk code for this country and since 2019 all prefixes start with 0.
   country '241',
+          trunk('', normalize: false) |
           match(/^(\d)\d{6}$/) >> split(3, 3) | # Gabonese Republic http://www.wtng.info/wtng-241-ga.html
           match(/^(\d\d)\d{6}$/) >> split(2, 2, 2) # 2019 update https://en.wikipedia.org/wiki/Telephone_numbers_in_Gabon
   country '242', # Congo http://www.wtng.info/wtng-242-cg.html
