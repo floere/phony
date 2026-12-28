@@ -50,6 +50,15 @@ describe Phony::LocalSplitters::Regex do
       expect(splitter.split('91234567')).to eq %w[912 34 567]
     end
 
+    it 'puts the digits that do not fit into the format into an additional group' do
+      expect(splitter.split('412345678')).to eq %w[412 34 567 8]
+      expect(splitter.split('4123456789')).to eq %w[412 34 567 89]
+    end
+
+    it 'puts the digits that do not fit into the fallback into an additional group' do
+      expect(splitter.split('212345678')).to eq %w[21 23 45 67 8]
+    end
+
     it 'splits it fast' do
       expect(performance_of { splitter.split('21234567') }).to be < 0.00005
     end
