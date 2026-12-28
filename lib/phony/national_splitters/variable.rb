@@ -11,34 +11,24 @@ module Phony
       # Takes a national number and splits it into ndc and rest.
       #
       def split(national_number)
-        national_number = national_number.dup
-        fallback_number = national_number.dup
-
-        # Extract a starting point.
-        #
-        # This if can possibly be removed.
-        #
-        presumed_code = if @mapped_ndc_min_length.positive?
-                          presumed_code = national_number.slice!(0..@mapped_ndc_min_length - 1)
-                        else
-                          ''
-                        end
-
         # Try for all possible mapped.
         #
-        @mapped_ndc_min_length.upto @mapped_ndc_max_length do |i|
-          ndcs_of_size_i = @ndcs[i]
+        ndcs = @lookup_ndcs ||= lookup_ndcs
+        i = @mapped_ndc_min_length
+        while i <= @mapped_ndc_max_length
+          ndcs_of_size_i = ndcs[i]
+          presumed_code = i.zero? ? '' : national_number.slice(0, i)
           unless ndcs_of_size_i && !ndcs_of_size_i.include?(presumed_code)
             return [@zero, presumed_code,
-                    national_number]
+                    national_number.slice(i, national_number.size) || national_number.slice(national_number.size, 0)]
           end
 
-          presumed_code << national_number.slice!(0..0)
+          i += 1
         end
 
         # Not found.
         #
-        super(fallback_number)
+        super(national_number.dup)
       end
 
       # A valid length.
@@ -48,6 +38,14 @@ module Phony
       end
 
       private
+
+      # The ndcs of each length, in a Hash if there are two or more, as
+      # Hash#include? finds a code faster than Array#include? then.
+      # Built on the first split, so that loading Phony does not get slower.
+      #
+      def lookup_ndcs
+        @ndcs.transform_values { |codes| codes.size > 1 ? codes.to_h { |code| [code, true] } : codes }
+      end
 
       # Optimizes and restructures the given ndcs array.
       #
