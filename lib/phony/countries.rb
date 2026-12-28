@@ -1227,9 +1227,10 @@ Phony.define do
   # https://www.numberingplans.com/?page=dialling&sub=areacodes
   # https://www.numberingplans.com/?page=plans&sub=phonenr&alpha_2_input=AE
   country '971',
-          one_of(%w[200 300]) >> split(3, 3) | # shared cost
+          one_of(%w[200 300 700]) >> split(3, 3) | # shared cost
+          one_of('400') >> split(3, 3) | # free access
           one_of('600') >> split(3, 3) | # national rate
-          one_of(%w[500 700 900]) >> split(3, 3) | # premium rate
+          one_of(%w[500 900]) >> split(3, 3) | # premium rate
           one_of('800') >> matched_split(
             /\A\d{2}\z/ => [2],
             /\A\d{7}\z/ => [2, 3, 2],
