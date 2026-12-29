@@ -456,7 +456,9 @@ Phony.define do
                  fixed(2) >> split(3, 4)
   country '245', none >> split(2, 3, 4) # Guinea-Bissau http://www.wtng.info/wtng-245-gw.html
   country '246', none >> split(3, 4) # Diego Garcia http://www.wtng.info/wtng-246-io.html
-  country '247', none >> split(4) # Ascension
+  # Ascension, 247 and five digits since March 2026
+  # https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-OB.1339-2026-OAS-PDF-E.pdf
+  country '247', none >> split(3, 5)
 
   country '248', # Seychelles
           fixed(1) >> split(2, 2, 2)
@@ -610,7 +612,9 @@ Phony.define do
   country '287', todo # -
   country '288', todo # -
   country '289', todo # -
-  country '290', none >> split(4) # Saint Helena http://www.wtng.info/wtng-290-sh.html
+  # Saint Helena, five digits since October 2013
+  # https://en.wikipedia.org/wiki/Telephone_numbers_in_Saint_Helena_and_Tristan_da_Cunha
+  country '290', none >> split(2, 3)
   country '291', fixed(1) >> split(3, 3) # Eritrea http://www.wtng.info/wtng-291-er.html
   country '292', todo # -
   country '293', todo # -
@@ -1004,9 +1008,20 @@ Phony.define do
   country '679', none >> split(3, 4) # Fiji (Republic of) http://www.wtng.info/wtng-679-fj.html
 
   country '680', none >> split(3, 4) # Palau (Republic of) http://www.wtng.info/wtng-680-pw.html
-  country '681', todo # Wallis and Futuna (Territoire français d'outre-mer)
+  # Wallis and Futuna (Territoire français d'outre-mer)
+  # https://en.wikipedia.org/wiki/Telephone_numbers_in_Wallis_and_Futuna
+  country '681', none >> split(2, 2, 2)
+
   country '682', none >> split(2, 3) # Cook Islands http://www.wtng.info/wtng-682-ck.html
-  country '683', none >> split(4) # Niue http://www.wtng.info/wtng-683-nu.html
+
+  # Niue
+  # https://en.wikipedia.org/wiki/Telephone_numbers_in_Niue
+  country '683',
+          none >> matched_split(
+            /\A888\d+\z/ => [3, 4], # mobile, LTE
+            /\A\d+\z/ => [4]
+          )
+
   country '684', todo # -
 
   # Samoa (Independent State of)
@@ -1023,7 +1038,16 @@ Phony.define do
 
   country '686', none >> split(8) # Kiribati (Republic of) https://www.numberingplans.com/?page=plans&sub=phonenr&alpha_2_input=KI
   country '687', none >> split(3, 3) # New Caledonia (Territoire français d'outre-mer) http://www.wtng.info/wtng-687-nc.html
-  country '688', none >> split(5) # Tuvalu http://www.wtng.info/wtng-688-tv.html
+
+  # Tuvalu
+  # https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000D90003PDFE.pdf
+  country '688',
+          none >> matched_split(
+            /\A90\d+\z/ => [2, 4], # mobile, 2G
+            /\A7[01]\d+\z/ => [2, 5], # mobile, 3G and 4G
+            /\A\d+\z/ => [5]
+          )
+
   country '689', none >> split(2, 2, 2, 2) # French Polynesia (Territoire français d'outre-mer) http://www.wtng.info/wtng-689-pf.html
 
   country '690', fixed(1) >> split(3) # Tokelau http://www.wtng.info/wtng-690-tk.html

@@ -2,6 +2,7 @@
 
 * Make the DSL's `invalid_ndcs` return value the options `def country` accepts (#574)
 * UAE (#575)
+* Ascension, Niue, Saint Helena, Tuvalu, Wallis and Futuna
 
 # Version 3.0.9
 

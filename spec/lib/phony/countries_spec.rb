@@ -11,7 +11,8 @@ describe 'country descriptions' do
 
   describe 'splitting' do
     describe 'Ascension Island' do
-      it_splits '2473551', ['247', false, '3551']
+      it_splits '24724766123', ['247', false, '247', '66123'] # Georgetown
+      it_splits '24724740123', ['247', false, '247', '40123'] # Mobile
     end
 
     describe 'Afghanistan' do
@@ -1373,7 +1374,8 @@ describe 'country descriptions' do
     end
 
     describe 'Niue' do
-      it_splits '6833651', ['683', false, '3651']
+      it_splits '6834002', ['683', false, '4002']
+      it_splits '6838884012', ['683', false, '888', '4012'] # Mobile
     end
 
     describe 'Palau (Republic of)' do
@@ -1409,7 +1411,8 @@ describe 'country descriptions' do
     end
 
     describe 'Saint Helena' do
-      it_splits '2903614', ['290', false, '3614']
+      it_splits '29022158', ['290', false, '22', '158'] # Jamestown
+      it_splits '29051234', ['290', false, '51', '234'] # Mobile
     end
 
     describe 'Saint Pierre and Miquelon (Collectivité territoriale de la République française)' do
@@ -1553,7 +1556,10 @@ describe 'country descriptions' do
     end
 
     describe 'Tuvalu' do
-      it_splits '68893741', ['688', false, '93741']
+      it_splits '68820123', ['688', false, '20123'] # Funafuti
+      it_splits '688901234', ['688', false, '90', '1234'] # Mobile, 2G
+      it_splits '6887012345', ['688', false, '70', '12345'] # Mobile, 3G
+      it_splits '6887112345', ['688', false, '71', '12345'] # Mobile, 4G
     end
 
     describe 'Turkmenistan' do
@@ -1618,6 +1624,11 @@ describe 'country descriptions' do
 
     describe 'Vanuatu (Republic of)' do
       it_splits '67889683', ['678', false, '89', '683']
+    end
+
+    describe 'Wallis and Futuna' do
+      it_splits '681721234', ['681', false, '72', '12', '34']
+      it_splits '681821234', ['681', false, '82', '12', '34'] # Mobile
     end
 
     describe 'Yemen' do
