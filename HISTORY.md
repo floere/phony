@@ -2,6 +2,7 @@
 
 * Make the DSL's `invalid_ndcs` return value the options `def country` accepts (#574)
 * UAE (#575)
+* Algeria and Liechtenstein
 
 # Version 3.0.9
 

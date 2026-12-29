@@ -340,7 +340,12 @@ Phony.define do
           one_of('6') >> split(2, 2, 2, 2) | # mobile
           fixed(2) >> split(4, 3)
 
-  country '213', fixed(2) >> split(3, 4) # Algeria
+  # Algeria
+  # https://en.wikipedia.org/wiki/Telephone_numbers_in_Algeria
+  country '213',
+          match(/\A([1-4]\d)\d{6}\z/) >> split(2, 2, 2) | # landline
+          fixed(2) >> split(3, 4) # mobile
+
   country '214', todo # -
   country '215', todo # -
   country '216', fixed(1) >> split(3, 4) # Tunisia
@@ -836,7 +841,15 @@ Phony.define do
                  fixed(2)                      >> split(7) # 2-digit NDCs
 
   country '422', todo # Spare code
-  country '423', none >> split(3, 2, 2) # Liechtenstein (Principality of)
+
+  # Liechtenstein (Principality of)
+  # https://en.wikipedia.org/wiki/Telephone_numbers_in_Liechtenstein
+  country '423',
+          none >> matched_split(
+            /\A6\d+\z/ => [3, 3, 3], # mobile
+            /\A\d+\z/ => [3, 2, 2]
+          )
+
   country '424', todo # -
   country '425', todo # -
   country '426', todo # -
